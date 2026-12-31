@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX TRADER AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1117;color:#edf2f5;font-family:Arial,sans-serif}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293641}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#d7aa45}
+.status{color:#19b89a;font-size:12px}
+main{max-width:1200px;margin:auto;padding:25px 5%}
+h1{font-size:35px;margin-bottom:8px}
+.gold{color:#d7aa45}
+.sub{color:#91a0ab;font-size:13px}
+.markets{display:flex;gap:8px;overflow:auto;margin:25px 0}
+button{background:#17232d;color:#bdc8ce;border:1px solid #34434e;padding:11px 15px;border-radius:5px;cursor:pointer}
+button.active{background:#d7aa45;color:#101820}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:15px}
+.card{background:#141f28;border:1px solid #293641;padding:20px;border-radius:9px;margin-bottom:15px}
+h2{font-size:19px}
+.chart{height:250px;display:flex;align-items:center;justify-content:center;background:#101820;border-radius:6px;color:#82919c;text-align:center;padding:20px}
+.frames{display:flex;gap:5px;flex-wrap:wrap}
+.signal{font-size:42px;font-weight:bold;color:#d7aa45;margin:25px 0}
+.metric{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #293641;font-size:13px}
+.metric span{color:#91a0ab}
+.green{color:#19b89a}
+.red{color:#e45b68}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.mtf{display:flex;justify-content:space-between;margin-top:20px}
+.mtf div{background:#101820;padding:15px;border-radius:5px;text-align:center}
+footer{text-align:center;color:#71818c;padding:30px;font-size:11px}
+@media(max-width:700px){.grid,.lower{grid-template-columns:1fr}h1{font-size:27px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">APEX <span>TRADER AI</span></div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+<p class="gold">INSTITUTIONAL MARKET INTELLIGENCE</p>
+<h1>Trade with <span class="gold">structure.</span></h1>
+<p class="sub">ICT market analysis and trading intelligence dashboard.</p>
+
+<div class="markets" id="markets"></div>
+
+<div class="grid">
+<section class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<div><p class="gold">MARKET CHART</p><h2 id="pair">XAU/USD</h2></div>
+<div class="frames" id="frames"></div>
+</div>
+<div class="chart">
+<div>MARKET CHART<br><br>
+<span class="gold">Live market feed will appear here after backend connection.</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<p class="gold">SIGNAL ENGINE</p>
+<h2>Trade intelligence</h2>
+<div class="signal">WAIT</div>
+<p class="sub">Awaiting validated market conditions.</p>
+<div class="metric"><span>Confidence</span><b>Not calculated</b></div>
+<div class="metric"><span>Entry</span><b>—</b></div>
+<div class="metric"><span>Stop loss</span><b>—</b></div>
+<div class="metric"><span>Take profit</span><b>—</b></div>
+<div class="metric"><span>Risk / Reward</span><b>—</b></div>
+</section>
+</div>
+
+<div class="lower">
+<section class="card">
+<p class="gold">MULTI-TIMEFRAME ANALYSIS</p>
+<h2>Confirmation matrix</h2>
+<div class="mtf">
+<div>1H<br><br>WAIT</div>
+<div>4H<br><br>WAIT</div>
+<div>1D<br><br>WAIT</div>
+</div>
+</section>
+<section class="card">
+<p class="gold">ICT INTELLIGENCE</p>
+<h2>Market structure</h2>
+<div class="metric"><span>Fair Value Gap</span><b>Pending</b></div>
+<div class="metric"><span>Order Blocks</span><b>Pending</b></div>
+<div class="metric"><span>BOS / CHoCH</span><b>Pending</b></div>
+<div class="metric"><span>Liquidity sweeps</span><b>Pending</b></div>
+<div class="metric"><span>Premium / Discount</span><b>Pending</b></div>
+</section>
+</div>
+</main>
+<footer>APEX TRADER AI · MARKET ANALYSIS PLATFORM · SIGNALS ONLY</footer>
+
+<script>
+const markets=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','NZD/USD','USD/CAD','XAU/USD','XAG/USD'];
+const frames=['5M','15M','30M','1H','4H','1D'];
+let selected='XAU/USD';
+document.getElementById('markets').innerHTML=markets.map(m=>
+`<button class="${m===selected?'active':''}" onclick="chooseMarket('${m}',this)">${m}</button>`
+).join('');
+document.getElementById('frames').innerHTML=frames.map((f,i)=>
+`<button class="${i===1?'active':''}" onclick="chooseFrame(this)">${f}</button>`
+).join('');
+function chooseMarket(m,el){
+selected=m;
+document.getElementById('pair').textContent=m;
+document.querySelectorAll('#markets button').forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+}
+function chooseFrame(el){
+document.querySelectorAll('#frames button').forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+}
+</script>
+</body>
+</html>
