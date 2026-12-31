@@ -1,13 +1,99 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8fa" />
-    <title>APEX TRADER AI</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX TRADER AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1117;color:#edf2f5;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;border-bottom:1px solid #293641}
+.logo{font-size:22px;font-weight:bold}.gold{color:#d7aa45}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+h1{font-size:34px}.muted{color:#91a0ab}
+.markets{display:flex;gap:8px;overflow:auto;margin:25px 0}
+button{background:#17232d;color:#bdc8ce;border:1px solid #34434e;padding:11px;border-radius:5px;white-space:nowrap}
+button.active{background:#d7aa45;color:#101820}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:15px}
+.card{background:#141f28;border:1px solid #293641;padding:20px;border-radius:9px;margin-bottom:15px}
+.chart{height:250px;background:#101820;display:grid;place-items:center;color:#d7aa45;text-align:center}
+.signal{font-size:42px;color:#d7aa45;font-weight:bold;margin:25px 0}
+.metric{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #293641}
+.metric span{color:#91a0ab}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.frames{display:flex;gap:5px;flex-wrap:wrap}
+footer{text-align:center;color:#71818c;padding:25px;font-size:11px}
+@media(max-width:700px){.grid,.lower{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">APEX <span class="gold">TRADER AI</span></div>
+<div class="gold">● SYSTEM ONLINE</div>
+</header>
+<main>
+<p class="gold">INSTITUTIONAL MARKET INTELLIGENCE</p>
+<h1>Trade with <span class="gold">structure.</span></h1>
+<p class="muted">ICT market analysis and trading intelligence.</p>
+<div class="markets" id="markets"></div>
+<div class="grid">
+<section class="card">
+<p class="gold">MARKET CHART</p>
+<h2 id="pair">XAU/USD</h2>
+<div class="frames" id="frames"></div>
+<div class="chart">LIVE CANDLESTICK CHART<br>Awaiting market data connection</div>
+</section>
+<section class="card">
+<p class="gold">SIGNAL ENGINE</p>
+<h2>Trade intelligence</h2>
+<div class="signal">WAIT</div>
+<p class="muted">Awaiting validated conditions.</p>
+<div class="metric"><span>Confidence</span>—</div>
+<div class="metric"><span>Entry</span>—</div>
+<div class="metric"><span>Stop loss</span>—</div>
+<div class="metric"><span>Take profit</span>—</div>
+<div class="metric"><span>Risk / Reward</span>—</div>
+</section>
+</div>
+<div class="lower">
+<section class="card">
+<p class="gold">MULTI-TIMEFRAME ANALYSIS</p>
+<h2>Confirmation matrix</h2>
+<div class="frames">
+<button>1H · WAIT</button><button>4H · WAIT</button><button>1D · WAIT</button>
+</div>
+</section>
+<section class="card">
+<p class="gold">ICT INTELLIGENCE</p>
+<h2>Market structure</h2>
+<div class="metric"><span>Fair Value Gap</span>Pending</div>
+<div class="metric"><span>Order Blocks</span>Pending</div>
+<div class="metric"><span>BOS / CHoCH</span>Pending</div>
+<div class="metric"><span>Liquidity sweeps</span>Pending</div>
+<div class="metric"><span>Premium / Discount</span>Pending</div>
+</section>
+</div>
+</main>
+<footer>APEX TRADER AI · INSTITUTIONAL MARKET ANALYSIS</footer>
+<script>
+const markets=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','NZD/USD','USD/CAD','XAU/USD','XAG/USD'];
+const frames=['5M','15M','30M','1H','4H','1D'];
+let selected='XAU/USD';
+const marketBox=document.getElementById('markets');
+marketBox.innerHTML=markets.map(m=>`<button class="${m===selected?'active':''}" data-market="${m}">${m}</button>`).join('');
+marketBox.addEventListener('click',e=>{
+if(e.target.dataset.market){
+selected=e.target.dataset.market;
+document.getElementById('pair').textContent=selected;
+marketBox.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.market===selected));
+}});
+document.getElementById('frames').innerHTML=frames.map((f,i)=>`<button class="${i===1?'active':''}">${f}</button>`).join('');
+document.getElementById('frames').addEventListener('click',e=>{
+if(e.target.tagName==='BUTTON'){
+document.querySelectorAll('#frames button').forEach(b=>b.classList.remove('active'));
+e.target.classList.add('active');
+}});
+</script>
+</body>
 </html>
