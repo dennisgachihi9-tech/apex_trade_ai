@@ -1,0 +1,13 @@
+
+{
+  "name": "apex-trader-ai",
+  "version": "1.0.0",
+  "description": "APEX TRADER AI market analysis API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
